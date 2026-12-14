@@ -49,7 +49,7 @@ export const sesionNueva = () => ({
   selBorde: null as string | null,
   /** Primer clic de un corte (punto del lienzo) o de una costura (borde). */
   pendiente: null as Punto | { pieza: string; borde: string } | null,
-  formatos: { pdf: true, dxf: true, hoja: true },
+  formatos: { pdf: true, plotter: true, dxf: true, hoja: true },
   almacen: null as AlmacenConBytes | null,
   proyectoId: "",
   moldeId: "",

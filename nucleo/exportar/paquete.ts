@@ -2,13 +2,16 @@
 //
 //   pdf-a4/<pieza>.pdf      cada pieza en hojas A4 a escala 1:1, con hoja de control
 //   dxf/<molde>.dxf         todas las piezas, para plotter o taller
+//   plotter/<molde>.pdf     todas las piezas en papel de rollo de 91,4 cm (o 152,4 si alguna no entra), a escala real
+//   plotter/<molde>.plt     lo mismo en HP-GL, para plotters de dibujo y de corte
 //   hoja-de-pieza.pdf       lista de piezas, cortes y bordes
 //   LEEME.txt               cómo imprimir y verificar la escala
 //   licencias/…             avisos de las fuentes de origen
 
 import { enTalle } from "../escalado";
 import type { Fragmento } from "../tipos";
-import { exportarDxf } from "./dxf";
+import { exportarDxf, type PiezaDxf } from "./dxf";
+import { anchoDeRolloPara, exportarHpgl, exportarPlotterPdf } from "./plotter";
 import { exportarFragmentoPdf } from "./fragmento-pdf";
 import { exportarHojaDePieza } from "./hoja-de-pieza";
 import { armarZip, bytesDeTexto, type ArchivoZip } from "./zip";
@@ -29,7 +32,7 @@ export interface PedidoDePaquete {
   etiquetaTalle: string;
   base: string;
   piezas: PiezaDePaquete[];
-  formatos: { pdf: boolean; dxf: boolean; hoja: boolean };
+  formatos: { pdf: boolean; dxf: boolean; hoja: boolean; plotter?: boolean };
   notas?: string[];
   /** Archivos de licencia de las fuentes, que tienen que viajar con el molde. */
   licencias?: ArchivoZip[];
@@ -44,6 +47,7 @@ export function archivosDelPaquete(p: PedidoDePaquete): string[] {
   const out: string[] = [];
   if (p.formatos.pdf) for (const pz of p.piezas) out.push(`pdf-a4/${nombreDeArchivo(pz.nombre)}.pdf`);
   if (p.formatos.dxf) out.push(`dxf/${nombreDeArchivo(p.nombre)}.dxf`);
+  if (p.formatos.plotter) out.push(`plotter/${nombreDeArchivo(p.nombre)}.pdf`, `plotter/${nombreDeArchivo(p.nombre)}.plt`);
   if (p.formatos.hoja) out.push("hoja-de-pieza.pdf");
   if (!out.length) return out;
   out.push("LEEME.txt", ...(p.licencias ?? []).map((l) => `licencias/${l.nombre}`));
@@ -74,11 +78,17 @@ export async function armarPaquete(p: PedidoDePaquete): Promise<{ nombre: string
   const origen = atribucion(p.piezas);
   const archivos: ArchivoZip[] = [];
   if (p.formatos.pdf) for (const pz of piezas) archivos.push({ nombre: `pdf-a4/${nombreDeArchivo(pz.nombre)}.pdf`, datos: exportarFragmentoPdf(pz.fragmento).pdf });
+  const paraCad: PiezaDxf[] = piezas.map((pz) => ({
+    nombre: pz.nombre, fragmento: pz.fragmento,
+    detalle: `${p.etiquetaTalle ? `talle ${p.etiquetaTalle} - ` : ""}cortar ${pz.cantidad}${pz.alDoblez ? " al doblez" : ""}`,
+  }));
+  const rollo = p.formatos.plotter ? anchoDeRolloPara(paraCad) : 0;
+  if (p.formatos.plotter) {
+    archivos.push({ nombre: `plotter/${nombreDeArchivo(p.nombre)}.pdf`, datos: exportarPlotterPdf(paraCad, p.nombre, rollo) });
+    archivos.push({ nombre: `plotter/${nombreDeArchivo(p.nombre)}.plt`, datos: bytesDeTexto(exportarHpgl(paraCad, rollo)) });
+  }
   if (p.formatos.dxf) {
-    const dxf = exportarDxf(piezas.map((pz) => ({
-      nombre: pz.nombre, fragmento: pz.fragmento,
-      detalle: `${p.etiquetaTalle ? `talle ${p.etiquetaTalle} - ` : ""}cortar ${pz.cantidad}${pz.alDoblez ? " al doblez" : ""}`,
-    })));
+    const dxf = exportarDxf(paraCad);
     archivos.push({ nombre: `dxf/${nombreDeArchivo(p.nombre)}.dxf`, datos: bytesDeTexto(dxf) });
   }
   if (p.formatos.hoja) {
@@ -95,6 +105,11 @@ export async function armarPaquete(p: PedidoDePaquete): Promise<{ nombre: string
       "2. Antes de cortar, medí con regla el cuadrado de control de la primera hoja: tiene que dar 10 x 10 cm.",
       "3. Pegá las hojas siguiendo las marcas: cada una dice su letra y su número.",
       "4. La línea negra de afuera es la de corte: ya incluye el margen de costura.", "",
+    ] : []),
+    ...(p.formatos.plotter ? [
+      "PARA PLOTEAR (carpeta plotter)",
+      `El PDF es una tira de papel de rollo de ${(rollo / 10).toFixed(1).replace(".", ",")} cm de ancho con todas las piezas, a escala real: pedí que lo impriman al 100 %.`,
+      "Medí el cuadrado de control de 10 x 10 cm antes de cortar. El PLT es el mismo tendido en HP-GL, para plotters que lo leen.", "",
     ] : []),
     ...(p.formatos.dxf ? [
       "PARA PLOTTER O TALLER (carpeta dxf)",

@@ -350,7 +350,8 @@ function pantallaDescargas() {
   }
   const formatos: [keyof typeof s.formatos, string, string][] = [
     ["pdf", "PDF A4 para imprimir en casa", "Cada pieza en hojas A4 a escala 1:1, con marcas de pegado y hoja de control."],
-    ["dxf", "DXF para plotter o taller", "Archivo CAD de patronaje, en milímetros, con hilo y piquetes."],
+    ["plotter", "Para plotear", "Todas las piezas en papel de rollo de 91,4 cm (152,4 cm si alguna no entra), a escala real: PDF para la copistería y PLT (HP-GL) para plotters que lo leen."],
+    ["dxf", "DXF para taller o programa de moldería", "Archivo CAD de patronaje, en milímetros, con capas de corte, costura, hilo y piquetes."],
     ["hoja", "Hoja de pieza", "Lista de piezas, cuántas cortar, la medida y el margen de cada borde, y las costuras."],
   ];
   const archivos = archivosDelPaquete(pedido()), talle = talleComun();

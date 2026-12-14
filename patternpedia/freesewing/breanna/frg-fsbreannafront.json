@@ -3,14 +3,14 @@
   "tipo": "fragmento",
   "id": "frg-fsbreannafront",
   "version": 1,
-  "huella": "sha256:918005469c81b902a36dba872ec4495daa1807d8c867f4e9abf71df7f8302da3",
+  "huella": "sha256:424ac3f4603fe39467ae167f54bd27088bd38e31b7fa14030cf179b0bcded4c2",
   "nombre": "Breanna · front (FreeSewing)",
   "unidades": "mm",
   "licencia": "CC-BY-SA-4.0",
   "autoria": {
     "autor": "Joost De Cock y colaboradores de FreeSewing",
-    "fecha_creacion": "2026-11-16",
-    "fecha_version": "2026-11-16"
+    "fecha_creacion": "2026-12-14",
+    "fecha_version": "2026-12-14"
   },
   "origen": {
     "metodo": "convertido",
@@ -130,14 +130,9 @@
       "id": "b2",
       "de": "v2",
       "a": "v3",
-      "etiqueta": "otro",
+      "etiqueta": "cintura",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (cfWaist → primaryBustDart1 en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "cfWaist → primaryBustDart1 en FreeSewing",
       "margen_mm": 10
     },
     {
@@ -146,12 +141,7 @@
       "a": "v4",
       "etiqueta": "otro",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (primaryBustDart1 → primaryBustDartTip en FreeSewing) · sin margen en el original: se termina con un vivo o queda al corte",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "pierna de pinza (primaryBustDart1 → primaryBustDartTip en FreeSewing)",
       "margen_mm": 0
     },
     {
@@ -160,40 +150,25 @@
       "a": "v5",
       "etiqueta": "otro",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (primaryBustDartTip → primaryBustDart2 en FreeSewing) · sin margen en el original: se termina con un vivo o queda al corte",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "pierna de pinza (primaryBustDartTip → primaryBustDart2 en FreeSewing)",
       "margen_mm": 0
     },
     {
       "id": "b5",
       "de": "v5",
       "a": "v6",
-      "etiqueta": "otro",
+      "etiqueta": "cintura",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (primaryBustDart2 → waist en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "primaryBustDart2 → waist en FreeSewing",
       "margen_mm": 10
     },
     {
       "id": "b6",
       "de": "v6",
       "a": "v7",
-      "etiqueta": "otro",
+      "etiqueta": "lateral",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (waist → armhole en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "waist → armhole en FreeSewing",
       "margen_mm": 10
     },
     {
@@ -202,12 +177,7 @@
       "a": "v8",
       "etiqueta": "otro",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (armhole → secondaryBustDartTip en FreeSewing) · sin margen en el original: se termina con un vivo o queda al corte",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "pierna de pinza (armhole → secondaryBustDartTip en FreeSewing)",
       "margen_mm": 0
     },
     {
@@ -216,19 +186,14 @@
       "a": "v9",
       "etiqueta": "otro",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (secondaryBustDartTip → secondaryBustDart2 en FreeSewing) · sin margen en el original: se termina con un vivo o queda al corte",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "pierna de pinza (secondaryBustDartTip → secondaryBustDart2 en FreeSewing)",
       "margen_mm": 0
     },
     {
       "id": "b9",
       "de": "v9",
       "a": "v10",
-      "etiqueta": "otro",
+      "etiqueta": "sisa",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -241,12 +206,7 @@
           310.93
         ]
       },
-      "descripcion": "sin nombre deducible (secondaryBustDart2 → armholePitch en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "secondaryBustDart2 → armholePitch en FreeSewing",
       "margen_mm": 10,
       "piquetes": [
         {

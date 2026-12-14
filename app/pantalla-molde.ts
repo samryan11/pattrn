@@ -4,7 +4,8 @@
 import { aplanar, cm, largoDeBorde, lineaDeCorte, tramoDeBorde, type Fragmento, type Punto, type TipoBorde } from "../nucleo";
 import { cajaDe, coser, cortarPorLinea, editarBorde, estadoDeCosturas, piezaDe, quitarPieza, traerPieza, type PiezaL } from "./lienzo";
 import { cargarFragmento, disenoDe, disenos, etiquetaDeTalle, grupos, NOMBRE_GRUPO, talles, tallesSugeridos, type Diseno } from "./patternpedia";
-import type { Perfil } from "./perfil";
+import { alcanzanParaAMedida, type MedidasCm } from "./a-medida";
+import { MEDIDAS, type Perfil } from "./perfil";
 import { armarSegunPlan, PREGUNTAS, type Descripcion } from "./plan";
 import type { Herramienta, Sesion } from "./sesion";
 import { boton, campo, COLOR_BORDE, el, miniatura, nombreDeEtiqueta, selector, svgEl } from "./ui";
@@ -51,12 +52,19 @@ function filaDeTalles(c: Ctx) {
 }
 
 /** PATTRN arma el molde: unas preguntas sobre la prenda, y el plan elige, corta y cose. */
+/** Las medidas de Mi espacio, las que estén cargadas. */
+const medidasDelPerfil = (p: Perfil): MedidasCm =>
+  Object.fromEntries(MEDIDAS.map(([k]) => [k, Number(p.medidas[k])]).filter(([, v]) => (v as number) > 0));
+
 function panelDelPlan(c: Ctx): HTMLElement {
   const { s } = c, d = s.descripcion;
+  const misMedidas = medidasDelPerfil(c.perfil);
+  const puedeAMedida = s.contexto.para_quien === "para_mi" && alcanzanParaAMedida(misMedidas);
+  const aMedida = puedeAMedida && s.conMisMedidas;
   const armar = async () => {
     try {
       c.anotar();
-      const r = await armarSegunPlan(d, s.talle, c.autor(), c.hoy());
+      const r = await armarSegunPlan(d, s.talle, c.autor(), c.hoy(), aMedida ? misMedidas : undefined);
       s.lienzo = r.lienzo;
       s.notasDelPlan = r.notas;
       s.sel = null; s.selBorde = null; s.pendiente = null; s.herramienta = "mover";
@@ -75,8 +83,19 @@ function panelDelPlan(c: Ctx): HTMLElement {
         type: "button", className: `talle opcion${d[q.clave] === v ? " elegido" : ""}`, "aria-pressed": String(d[q.clave] === v),
         onclick: () => { (d as unknown as Record<string, string>)[q.clave] = v; c.pintar(); },
       }, t)))),
-    el("h2", {}, "Talle, por contorno de pecho en cm"),
-    ...filaDeTalles(c),
+    puedeAMedida ? el("div", { className: "pregunta", role: "group", "aria-label": "¿Con qué medidas?" },
+      el("span", { className: "texto-pregunta" }, "¿Con qué medidas?"),
+      ...([[true, "Con mis medidas"], [false, "Con un talle de la tabla"]] as const).map(([v, t]) => el("button", {
+        type: "button", className: `talle opcion${s.conMisMedidas === v ? " elegido" : ""}`, "aria-pressed": String(s.conMisMedidas === v),
+        onclick: () => { s.conMisMedidas = v; c.pintar(); },
+      }, t))) : null,
+    aMedida
+      ? el("span", { className: "ayuda" }, "PATTRN dibuja cada pieza con tus medidas de Mi espacio. Lo que no cargaste sale de la persona de referencia más parecida.")
+      : el("div", {},
+        el("h2", {}, "Talle, por contorno de pecho en cm"),
+        ...filaDeTalles(c),
+        s.contexto.para_quien === "para_mi" && !puedeAMedida
+          ? el("span", { className: "ayuda" }, "Si cargás al menos pecho y cintura en Mi espacio, PATTRN dibuja el molde con tus medidas.") : null),
     el("div", { className: "fila" }, boton(s.lienzo.piezas.length ? "Armar de nuevo" : "Armar el molde", armar, "primario"),
       s.lienzo.piezas.length ? el("span", { className: "ayuda" }, "Reemplaza lo que hay en el lienzo. Ctrl+Z lo recupera.") : null),
     s.notasDelPlan.length ? el("div", { className: "notas-plan" }, el("strong", {}, "Qué hizo PATTRN"),

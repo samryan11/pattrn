@@ -183,7 +183,14 @@ function posicionEn(t: Tramo, q: Punto): { pos: number; error: number } {
 
 const tiene = (nombres: string[], patron: RegExp) => nombres.some((n) => patron.test(n));
 
-/** Etiqueta del borde según los nombres de sus dos extremos en FreeSewing. null si no se deduce. */
+/** Lo que devuelve `etiquetaDe` para una pierna de pinza: no es una etiqueta del formato. */
+export const PINZA = "pinza";
+
+/**
+ * Etiqueta del borde según los nombres de sus dos extremos en FreeSewing. null si no se deduce.
+ * Devuelve `PINZA` para una pierna de pinza abierta en el contorno (las bases entalladas, como
+ * Bella o Breanna, la dibujan así): se cose con la otra pierna de la misma pinza.
+ */
 export function etiquetaDe(a: string[], b: string[], nombreParte: string): string | null {
   const ambos = (re: RegExp) => tiene(a, re) && tiene(b, re);
   const cruzado = (r1: RegExp, r2: RegExp) => (tiene(a, r1) && tiene(b, r2)) || (tiene(a, r2) && tiene(b, r1));
@@ -196,6 +203,20 @@ export function etiquetaDe(a: string[], b: string[], nombreParte: string): strin
     if (cruzado(/biceps/i, /wrist|hem/i)) return "costura_manga";
     return null;
   }
+  // pinzas: un extremo es la punta y el otro es la boca de la misma pinza
+  const PUNTA = /darttip$/i, PINZA_RE = /dart/i;
+  const pierna = cruzado(PUNTA, PINZA_RE);
+  // costadillo (cortes princesa, como en Noble): lo que en la base era pinza es costura entre paneles
+  if (/inside|outside/i.test(nombreParte)) {
+    if (cruzado(/^shoulder$/i, /^shoulderDart(inside|outside)$/i)) return "hombro";
+    if (pierna || tiene([...a, ...b], /shoulderDartPart|waistUpDart/i) || cruzado(/waistDart/i, /shoulderDartTip/i)) return "linea_diseno";
+  } else if (pierna) return PINZA;
+  const BOCA = /dart(bottom\w*|left|right|\d)$/i, COSTADO = /^side|side$|^waist$/i;
+  if (cruzado(/^cbneck/i, /waistcenter|^cbwaist/i)) return "centro_espalda";
+  if (cruzado(/^cfneck/i, /^cfwaist|^cfhem/i)) return "centro_frente";
+  if (cruzado(COSTADO, /^armhole$/i) || cruzado(/^side|side$/i, /bustdart/i)) return "lateral";
+  if (cruzado(/waist|hem/i, BOCA) && !tiene([...a, ...b], PUNTA)) return "cintura";
+  if (cruzado(BOCA, SISA) || cruzado(/bustdart\d$/i, /armholepitch/i)) return "sisa";
   const BRETEL = /^strap/i;
   if (ambos(BRETEL)) return "hombro";
   if (cruzado(BRETEL, SISA)) return "sisa";
@@ -208,6 +229,9 @@ export function etiquetaDe(a: string[], b: string[], nombreParte: string): strin
   if (ambos(SISA) || cruzado(SISA, HOMBRO)) return "sisa";
   return null;
 }
+
+/** Si el borde es una pierna de pinza: se cose con la otra pierna, no con otra pieza. */
+export const esPiernaDePinza = (b: Borde) => b.etiqueta === "otro" && typeof b.descripcion === "string" && b.descripcion.startsWith("pierna de pinza");
 
 const r2 = (q: Punto): Punto => [redondear(q[0]), redondear(q[1])];
 
@@ -251,6 +275,12 @@ export async function fragmentoDeFreeSewing(e: EntradaFS): Promise<ResultadoFS> 
     }
 
     const etiqueta = etiquetaDe(de, a, e.nombreParte);
+    if (etiqueta === PINZA) {
+      // se dobla y se cose sobre la tela: no lleva margen ni se corta
+      b.descripcion = `pierna de pinza (${original} en FreeSewing)`;
+      b.margen_mm = 0;
+      return b;
+    }
     if (etiqueta) {
       b.etiqueta = etiqueta;
       b.descripcion = `${original} en FreeSewing`;

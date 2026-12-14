@@ -3,14 +3,14 @@
   "tipo": "fragmento",
   "id": "frg-fsbreannaback",
   "version": 1,
-  "huella": "sha256:f4f74bcbb264ac0e25e3c3cf08c1bb0809408cda98fc3f63dc52d0b9011173dd",
+  "huella": "sha256:69aa37fa39091c491d7ff21094c976954d5eed7fe79f0e834b772bfa94e9e82b",
   "nombre": "Breanna · back (FreeSewing)",
   "unidades": "mm",
   "licencia": "CC-BY-SA-4.0",
   "autoria": {
     "autor": "Joost De Cock y colaboradores de FreeSewing",
-    "fecha_creacion": "2026-11-16",
-    "fecha_version": "2026-11-16"
+    "fecha_creacion": "2026-12-14",
+    "fecha_version": "2026-12-14"
   },
   "origen": {
     "metodo": "convertido",
@@ -115,14 +115,9 @@
       "id": "b1",
       "de": "v1",
       "a": "v2",
-      "etiqueta": "otro",
+      "etiqueta": "centro_espalda",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (cbNeck → cbWaist en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "cbNeck → cbWaist en FreeSewing",
       "margen_mm": 10
     },
     {
@@ -138,18 +133,18 @@
       "id": "b3",
       "de": "v3",
       "a": "v4",
-      "etiqueta": "cintura",
+      "etiqueta": "otro",
       "tipo": "costura",
-      "descripcion": "waistDart1 → waistDartTip en FreeSewing · sin margen en el original: se termina con un vivo o queda al corte",
+      "descripcion": "pierna de pinza (waistDart1 → waistDartTip en FreeSewing)",
       "margen_mm": 0
     },
     {
       "id": "b4",
       "de": "v4",
       "a": "v5",
-      "etiqueta": "cintura",
+      "etiqueta": "otro",
       "tipo": "costura",
-      "descripcion": "waistDartTip → waistDart2 en FreeSewing · sin margen en el original: se termina con un vivo o queda al corte",
+      "descripcion": "pierna de pinza (waistDartTip → waistDart2 en FreeSewing)",
       "margen_mm": 0
     },
     {
@@ -165,14 +160,9 @@
       "id": "b6",
       "de": "v6",
       "a": "v7",
-      "etiqueta": "otro",
+      "etiqueta": "lateral",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (waist → armhole en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "waist → armhole en FreeSewing",
       "margen_mm": 10
     },
     {

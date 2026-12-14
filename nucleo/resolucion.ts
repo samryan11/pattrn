@@ -393,9 +393,29 @@ export interface AnalisisCostura {
   sobra: "a" | "b" | null;
 }
 
+/**
+ * Largo de un lado de costura: la suma de los largos netos de sus bordes (§5). Un lado puede
+ * tener varios bordes, por ejemplo un costado partido por una pinza de busto o una cintura con
+ * pinzas: se miden juntos aunque la resolución todavía trabaje con un borde por lado.
+ */
+function largoDeLado(molde: Molde, resolver: Resolver, lado: Costura["a"]): number {
+  if (lado.bordes.length === 1) return ladoDeCostura(molde, resolver, lado).largo;
+  const p = molde.piezas.find((x) => x.id === lado.pieza);
+  if (!p) throw new Error(`${molde.id}: no existe la pieza ${lado.pieza}`);
+  const insts = instancias(p, resolver);
+  return lado.bordes.reduce((suma, ref) => {
+    const { inst, borde } = separar(ref);
+    const x = insts.get(inst);
+    if (!x) throw new Error(`${lado.pieza}: no existe la instancia ${inst}`);
+    const i = x.frag.bordes.findIndex((b) => b.id === borde);
+    if (i < 0) throw new Error(`${lado.pieza}: no existe el borde ${borde}`);
+    return suma + largo(x.tramos[i]);
+  }, 0);
+}
+
 export function analizarCosturas(molde: Molde, resolver: Resolver): AnalisisCostura[] {
   return (molde.costuras ?? []).map((costura) => {
-    const a = ladoDeCostura(molde, resolver, costura.a), b = ladoDeCostura(molde, resolver, costura.b);
+    const a = { largo: largoDeLado(molde, resolver, costura.a) }, b = { largo: largoDeLado(molde, resolver, costura.b) };
     const embebido = costura.embebido_mm ?? 0;
     const desvio = a.largo - b.largo - embebido;
     return {

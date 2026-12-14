@@ -252,12 +252,7 @@
     "bordes": 10,
     "talles": 20,
     "cortar": 2,
-    "avisos": [
-      "b1: no se pudo deducir la etiqueta (cbNeck → cbWaist)",
-      "b3: la fuente no le da margen (waistDart1 → waistDartTip)",
-      "b4: la fuente no le da margen (waistDartTip → waistDart2)",
-      "b6: no se pudo deducir la etiqueta (waist → armhole)"
-    ]
+    "avisos": []
   },
   {
     "archivo": "breanna/frg-fsbreannafront.json",
@@ -269,18 +264,6 @@
     "talles": 20,
     "cortar": 1,
     "avisos": [
-      "b2: no se pudo deducir la etiqueta (cfWaist → primaryBustDart1)",
-      "b3: no se pudo deducir la etiqueta (primaryBustDart1 → primaryBustDartTip)",
-      "b3: la fuente no le da margen (primaryBustDart1 → primaryBustDartTip)",
-      "b4: no se pudo deducir la etiqueta (primaryBustDartTip → primaryBustDart2)",
-      "b4: la fuente no le da margen (primaryBustDartTip → primaryBustDart2)",
-      "b5: no se pudo deducir la etiqueta (primaryBustDart2 → waist)",
-      "b6: no se pudo deducir la etiqueta (waist → armhole)",
-      "b7: no se pudo deducir la etiqueta (armhole → secondaryBustDartTip)",
-      "b7: la fuente no le da margen (armhole → secondaryBustDartTip)",
-      "b8: no se pudo deducir la etiqueta (secondaryBustDartTip → secondaryBustDart2)",
-      "b8: la fuente no le da margen (secondaryBustDartTip → secondaryBustDart2)",
-      "b9: no se pudo deducir la etiqueta (secondaryBustDart2 → armholePitch)",
       "piquete 1: no cae sobre ningún borde (queda a 20.4 mm) y se descarta"
     ]
   },
@@ -298,6 +281,43 @@
     ]
   },
   {
+    "archivo": "bella/frg-fsbellaback.json",
+    "id": "frg-fsbellaback",
+    "diseno": "bella",
+    "parte": "back",
+    "nombre": "Bella · back (FreeSewing)",
+    "bordes": 10,
+    "talles": 20,
+    "cortar": 2,
+    "avisos": []
+  },
+  {
+    "archivo": "bella/frg-fsbellafrontsidedart.json",
+    "id": "frg-fsbellafrontsidedart",
+    "diseno": "bella",
+    "parte": "frontSideDart",
+    "nombre": "Bella · frontSideDart (FreeSewing)",
+    "bordes": 13,
+    "talles": 20,
+    "cortar": 1,
+    "avisos": [
+      "piquete 1: no cae sobre ningún borde (queda a 12.9 mm) y se descarta"
+    ]
+  },
+  {
+    "archivo": "bella/frg-fsbellasleeve.json",
+    "id": "frg-fsbellasleeve",
+    "diseno": "bella",
+    "parte": "sleeve",
+    "nombre": "Bella · sleeve (FreeSewing)",
+    "bordes": 8,
+    "talles": 20,
+    "cortar": 2,
+    "avisos": [
+      "b4: la fuente no le da margen (bicepsRight → capQ1)"
+    ]
+  },
+  {
     "archivo": "noble/frg-fsnoblebackinside.json",
     "id": "frg-fsnoblebackinside",
     "diseno": "noble",
@@ -307,15 +327,9 @@
     "talles": 20,
     "cortar": 2,
     "avisos": [
-      "b1: no se pudo deducir la etiqueta (cbNeck → waistCenter)",
-      "b2: no se pudo deducir la etiqueta (waistCenter → dartBottomLeft)",
-      "b3: no se pudo deducir la etiqueta (dartBottomLeft → dartTip)",
       "b3: la fuente no le da margen (dartBottomLeft → dartTip)",
-      "b4: no se pudo deducir la etiqueta (dartTip → dartBottomRight)",
       "b4: la fuente no le da margen (dartTip → dartBottomRight)",
-      "b5: no se pudo deducir la etiqueta (dartBottomRight → waistSide)",
       "b5: la fuente no le da margen (dartBottomRight → waistSide)",
-      "b6: no se pudo deducir la etiqueta (waistSide → armhole)",
       "b6: la fuente no le da margen (waistSide → armhole)",
       "b7: la fuente no le da margen (armhole → armholePitch)",
       "b8: la fuente no le da margen (armholePitch → shoulder)",
@@ -332,16 +346,10 @@
     "talles": 20,
     "cortar": 2,
     "avisos": [
-      "b1: no se pudo deducir la etiqueta (cbNeck → waistCenter)",
       "b1: la fuente no le da margen (cbNeck → waistCenter)",
-      "b2: no se pudo deducir la etiqueta (waistCenter → dartBottomLeft)",
       "b2: la fuente no le da margen (waistCenter → dartBottomLeft)",
-      "b3: no se pudo deducir la etiqueta (dartBottomLeft → dartTip)",
       "b3: la fuente no le da margen (dartBottomLeft → dartTip)",
-      "b4: no se pudo deducir la etiqueta (dartTip → dartBottomRight)",
       "b4: la fuente no le da margen (dartTip → dartBottomRight)",
-      "b5: no se pudo deducir la etiqueta (dartBottomRight → waistSide)",
-      "b6: no se pudo deducir la etiqueta (waistSide → armhole)",
       "b9: la fuente no le da margen (shoulder → hps)",
       "b10: la fuente no le da margen (hps → cbNeck)"
     ]
@@ -355,11 +363,7 @@
     "bordes": 6,
     "talles": 20,
     "cortar": 1,
-    "avisos": [
-      "b1: no se pudo deducir la etiqueta (waistDartLeft → shoulderDartTip)",
-      "b2: no se pudo deducir la etiqueta (shoulderDartTip → shoulderDartInside)",
-      "b6: no se pudo deducir la etiqueta (cfHem → waistDartLeft)"
-    ]
+    "avisos": []
   },
   {
     "archivo": "noble/frg-fsnoblefrontoutside.json",
@@ -370,14 +374,7 @@
     "bordes": 10,
     "talles": 20,
     "cortar": 2,
-    "avisos": [
-      "b1: no se pudo deducir la etiqueta (waistDartRight → sideHem)",
-      "b5: no se pudo deducir la etiqueta (shoulder → shoulderDartOutside)",
-      "b6: no se pudo deducir la etiqueta (shoulderDartOutside → shoulderDartPart3to)",
-      "b7: no se pudo deducir la etiqueta (shoulderDartPart3to → shoulderDartPart2to)",
-      "b8: no se pudo deducir la etiqueta (shoulderDartPart2to → shoulderDartPart1to)",
-      "b9: no se pudo deducir la etiqueta (shoulderDartPart1to → waistUpDartRight)"
-    ]
+    "avisos": []
   },
   {
     "archivo": "simon/frg-fssimonback.json",

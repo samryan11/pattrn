@@ -7,5 +7,5 @@ export default defineConfig({
   clearScreen: false,
   server: { port: 5173, strictPort: true, fs: { allow: [".."] } },
   build: { outDir: "../dist", emptyOutDir: true },
-  test: { root: ".", include: ["nucleo/**/*.test.ts"] },
+  test: { root: ".", include: ["nucleo/**/*.test.ts", "app/**/*.test.ts"] },
 });

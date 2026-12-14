@@ -38,6 +38,8 @@ export const sesionNueva = () => ({
   /** Lo que la persona contestó sobre la prenda, y lo que el plan avisó al armarla. */
   descripcion: descripcionInicial() as Descripcion,
   notasDelPlan: [] as string[],
+  /** Si el plan dibuja con las medidas de Mi espacio en lugar de traer un talle de la tabla. */
+  conMisMedidas: true,
   aMano: false,
   /** Estados anteriores del lienzo, para deshacer, y los deshechos, para rehacer. */
   historial: [] as Lienzo[],

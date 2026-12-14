@@ -3,14 +3,14 @@
   "tipo": "fragmento",
   "id": "frg-fsnoblebackoutside",
   "version": 1,
-  "huella": "sha256:daebeac85cb61b9927884227e1f90501bd646441683e48b75ccc0141eef31df9",
+  "huella": "sha256:729910907266a5269304f1fb29df741714f5ca40682d2b80619d2f2e51e2a527",
   "nombre": "Noble · backOutside (FreeSewing)",
   "unidades": "mm",
   "licencia": "CC-BY-SA-4.0",
   "autoria": {
     "autor": "woutervdub (https://github.com/woutervdub) y colaboradores de FreeSewing",
-    "fecha_creacion": "2026-11-16",
-    "fecha_version": "2026-11-16"
+    "fecha_creacion": "2026-12-14",
+    "fecha_version": "2026-12-14"
   },
   "origen": {
     "metodo": "convertido",
@@ -112,7 +112,7 @@
       "id": "b1",
       "de": "v1",
       "a": "v2",
-      "etiqueta": "otro",
+      "etiqueta": "centro_espalda",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -125,33 +125,23 @@
           0
         ]
       },
-      "descripcion": "sin nombre deducible (cbNeck → waistCenter en FreeSewing) · sin margen en el original: se termina con un vivo o queda al corte",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "cbNeck → waistCenter en FreeSewing · sin margen en el original: se termina con un vivo o queda al corte",
       "margen_mm": 0
     },
     {
       "id": "b2",
       "de": "v2",
       "a": "v3",
-      "etiqueta": "otro",
+      "etiqueta": "cintura",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (waistCenter → dartBottomLeft en FreeSewing) · sin margen en el original: se termina con un vivo o queda al corte",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "waistCenter → dartBottomLeft en FreeSewing · sin margen en el original: se termina con un vivo o queda al corte",
       "margen_mm": 0
     },
     {
       "id": "b3",
       "de": "v3",
       "a": "v4",
-      "etiqueta": "otro",
+      "etiqueta": "linea_diseno",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -164,12 +154,7 @@
           221.4
         ]
       },
-      "descripcion": "sin nombre deducible (dartBottomLeft → dartTip en FreeSewing) · sin margen en el original: se termina con un vivo o queda al corte",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "dartBottomLeft → dartTip en FreeSewing · sin margen en el original: se termina con un vivo o queda al corte",
       "margen_mm": 0,
       "piquetes": [
         {
@@ -182,7 +167,7 @@
       "id": "b4",
       "de": "v4",
       "a": "v5",
-      "etiqueta": "otro",
+      "etiqueta": "linea_diseno",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -195,33 +180,23 @@
           113.16
         ]
       },
-      "descripcion": "sin nombre deducible (dartTip → dartBottomRight en FreeSewing) · sin margen en el original: se termina con un vivo o queda al corte",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "dartTip → dartBottomRight en FreeSewing · sin margen en el original: se termina con un vivo o queda al corte",
       "margen_mm": 0
     },
     {
       "id": "b5",
       "de": "v5",
       "a": "v6",
-      "etiqueta": "otro",
+      "etiqueta": "cintura",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (dartBottomRight → waistSide en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "dartBottomRight → waistSide en FreeSewing",
       "margen_mm": 10
     },
     {
       "id": "b6",
       "de": "v6",
       "a": "v7",
-      "etiqueta": "otro",
+      "etiqueta": "lateral",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -234,12 +209,7 @@
           188.48
         ]
       },
-      "descripcion": "sin nombre deducible (waistSide → armhole en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "waistSide → armhole en FreeSewing",
       "margen_mm": 10
     },
     {

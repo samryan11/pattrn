@@ -2,6 +2,18 @@
 
 Actualizado el 2026-11-03, al cierre de la sesión. Último commit de código: `a05d134`.
 
+## Novedades del 2026-12-14 (versión 0.5.0, rama `medida-y-bases-entalladas`): moldes que calzan
+
+El plan armaba el torso con bases rectas, sin pinzas, y siempre en un talle de la tabla. En un vestido talle 36 la cintura del torso medía 113 cm para una cintura de 79: 34 cm de más.
+
+- **Base entallada:** nueva pregunta «¿Cómo queda en el cuerpo?». Entallada usa la base con pinzas de busto y de cintura (Bella de FreeSewing, sumada a Patternpedia); suelta sigue con la remera o el torso recto. En el mismo vestido, la cintura ahora tiene 4 cm de holgura.
+- **Pinzas:** el conversor reconoce las piernas de pinza («pierna de pinza», sin margen) y deduce mejor costados, cinturas y sisas. El plan cose cada pinza con su par y acorta la que cruzaría el borde de un escote sin breteles.
+- **Costuras de varios bordes:** un lado de costura puede tener varios bordes (`mas` en el lienzo, varios `bordes` en el molde) y se mide la suma. Así se cose el costado partido por la pinza de busto y la cintura con pinzas.
+- **A medida** (`app/a-medida.ts`): si el proyecto es «para mí» y Mi espacio tiene al menos pecho y cintura, el plan dibuja cada pieza con FreeSewing usando esas medidas. Lo que la persona no cargó sale de la persona de referencia más parecida, y se dice cuál. En el vestido a medida, la falda se dibuja con la misma cintura que el torso.
+- **Pruebas:** `app/pruebas/plan.test.ts` mide la cintura del vestido por talle y a medida, revisa que pinzas y costados coincidan y arma las 72 combinaciones de preguntas por talle y a medida. 94 pruebas.
+
+**Falta:** la sisa con la manga sigue sin coserse en el lienzo (junta dos piezas de un lado); el escote sin breteles no achica contorno ni lleva ballenas; los fragmentos de Patternpedia que no se regeneraron conservan las etiquetas viejas; probar la pantalla en Chrome y en la aplicación instalada.
+
 ## Novedades del 2026-11-16, noche (versión 0.4.0): el plan automático
 
 PATTRN arma el molde solo (`app/plan.ts`). La persona contesta unas preguntas (qué prenda, hombros, mangas, largo) y el plan elige las piezas de Patternpedia, las corta, quita lo que sobra y las cose, con las mismas operaciones del lienzo. El lienzo queda como paso opcional para corregir.

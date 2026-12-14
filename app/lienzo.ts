@@ -22,10 +22,14 @@ export interface PiezaL {
 
 export interface CosturaL {
   id: string;
-  a: { pieza: string; borde: string };
-  b: { pieza: string; borde: string };
+  /** `borde` es el que se dibuja; `mas`, los que siguen en el mismo lado (un costado partido por una pinza). */
+  a: { pieza: string; borde: string; mas?: string[] };
+  b: { pieza: string; borde: string; mas?: string[] };
   embebido_mm: number;
 }
+
+/** Todos los bordes de un lado de costura. */
+export const bordesDeLado = (x: CosturaL["a"]) => [x.borde, ...(x.mas ?? [])];
 
 export interface Lienzo {
   piezas: PiezaL[];
@@ -55,11 +59,18 @@ export async function traerPieza(l: Lienzo, p: PiezaDeArchivo, nombreDiseno: str
     throw new Error(`«${p.nombre}» de ${nombreDiseno} no está en el talle ${etiquetaDeTalle(talle)}. Probá con un talle vecino.`);
   }
   const fragmento = await fragmentoEnTalle(base, talle, idAleatorio("frg-"), etiquetaDeTalle(talle), fecha);
+  return ponerFragmento(l, fragmento, p, nombreDiseno);
+}
+
+/** Pone en el lienzo un fragmento ya hecho, por ejemplo uno dibujado a medida. */
+export function ponerFragmento(l: Lienzo, fragmento: Fragmento, p: PiezaDeArchivo, nombreDiseno: string, aclaracion?: string): PiezaL {
+  fragmento = structuredClone(fragmento);
+  if (fragmento.id === "" || l.piezas.some((x) => x.fragmento.id === fragmento.id)) fragmento.id = idAleatorio("frg-");
   delete (fragmento as { escalado?: unknown }).escalado; // en el lienzo cada pieza ya está en su talle
   const pieza: PiezaL = {
     // dos prendas tienen «Espalda»: la segunda lleva el nombre de su prenda, para distinguirlas
     id: `p${++l.contador}`, nombre: l.piezas.some((x) => x.nombre === p.nombre) ? `${p.nombre} · ${nombreDiseno}` : p.nombre,
-    fragmento, x: 0, y: 0, cantidad: p.cantidad, procedencia: `${nombreDiseno} · ${p.nombre}`,
+    fragmento, x: 0, y: 0, cantidad: p.cantidad, procedencia: `${nombreDiseno} · ${p.nombre}${aclaracion ? ` · ${aclaracion}` : ""}`,
   };
   ubicar(l, pieza);
   l.piezas.push(pieza);
@@ -145,12 +156,12 @@ export async function cortarPorLinea(l: Lienzo, a: Punto, b: Punto, autor: strin
   return { nuevas, costurasSueltas, noCortadas };
 }
 
-export function coser(l: Lienzo, a: { pieza: string; borde: string }, b: { pieza: string; borde: string }): CosturaL {
-  if (a.pieza === b.pieza && a.borde === b.borde) throw new Error("Un borde no se cose consigo mismo.");
-  for (const lado of [a, b]) {
-    const tipo = piezaDe(l, lado.pieza)!.fragmento.bordes.find((x) => x.id === lado.borde)!.tipo;
+export function coser(l: Lienzo, a: CosturaL["a"], b: CosturaL["b"]): CosturaL {
+  if (a.pieza === b.pieza && bordesDeLado(a).some((x) => bordesDeLado(b).includes(x))) throw new Error("Un borde no se cose consigo mismo.");
+  for (const lado of [a, b]) for (const borde of bordesDeLado(lado)) {
+    const tipo = piezaDe(l, lado.pieza)!.fragmento.bordes.find((x) => x.id === borde)!.tipo;
     if (tipo === "doblez") throw new Error("Ese borde va al doblez de la tela: no se cose.");
-    if (l.costuras.some((c) => [c.a, c.b].some((x) => x.pieza === lado.pieza && x.borde === lado.borde))) {
+    if (l.costuras.some((c) => [c.a, c.b].some((x) => x.pieza === lado.pieza && bordesDeLado(x).includes(borde)))) {
       throw new Error("Ese borde ya está en otra costura. Quitá esa costura primero.");
     }
   }
@@ -173,7 +184,7 @@ export async function editarBorde(pieza: PiezaL, bordeId: string, cambio: { tipo
 /** El molde que describe el lienzo: una pieza por fragmento y las costuras entre ellas. */
 export function moldeDelLienzo(l: Lienzo, id: string, nombre: string, autor: string, fecha: string): Molde {
   const talles = new Set(l.piezas.map((p) => p.fragmento.talle_base as string | undefined));
-  const lado = (x: { pieza: string; borde: string }) => ({ pieza: x.pieza, bordes: [`a#${x.borde}`] });
+  const lado = (x: CosturaL["a"]) => ({ pieza: x.pieza, bordes: bordesDeLado(x).map((b) => `a#${b}`) });
   const costuras: Costura[] = l.costuras.map((c) => ({ id: c.id, a: lado(c.a), b: lado(c.b), ...(c.embebido_mm ? { embebido_mm: c.embebido_mm } : {}) }));
   return {
     pattrn: "0.1", tipo: "molde", id, nombre, unidades: "mm", licencia: "CC-BY-SA-4.0",
@@ -226,7 +237,10 @@ export function lienzoDeMolde(molde: Molde, fragmentos: Fragmento[], posiciones:
     if (!pos) ubicar(l, pieza);
     l.piezas.push(pieza);
   }
-  const lado = (x: { pieza: string; bordes: string[] }) => ({ pieza: x.pieza, borde: x.bordes[0].split("#")[1] });
+  const lado = (x: { pieza: string; bordes: string[] }) => {
+    const [borde, ...mas] = x.bordes.map((b) => b.split("#")[1]);
+    return mas.length ? { pieza: x.pieza, borde, mas } : { pieza: x.pieza, borde };
+  };
   for (const c of molde.costuras ?? []) {
     if (piezaDe(l, c.a.pieza) && piezaDe(l, c.b.pieza)) l.costuras.push({ id: c.id, a: lado(c.a), b: lado(c.b), embebido_mm: c.embebido_mm ?? 0 });
   }

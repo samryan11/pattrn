@@ -3,14 +3,14 @@
   "tipo": "fragmento",
   "id": "frg-fsnoblefrontoutside",
   "version": 1,
-  "huella": "sha256:ca234057757802b2a206cfa0b2e7d07983799a641e06daefff2f45a0abcaa8bf",
+  "huella": "sha256:7ae57dadf7930e135e2729d60a6449628d3fd318374f1f536635e474d855de8c",
   "nombre": "Noble · frontOutside (FreeSewing)",
   "unidades": "mm",
   "licencia": "CC-BY-SA-4.0",
   "autoria": {
     "autor": "woutervdub (https://github.com/woutervdub) y colaboradores de FreeSewing",
-    "fecha_creacion": "2026-11-16",
-    "fecha_version": "2026-11-16"
+    "fecha_creacion": "2026-12-14",
+    "fecha_version": "2026-12-14"
   },
   "origen": {
     "metodo": "convertido",
@@ -112,14 +112,9 @@
       "id": "b1",
       "de": "v1",
       "a": "v2",
-      "etiqueta": "otro",
+      "etiqueta": "cintura",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (waistDartRight → sideHem en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "waistDartRight → sideHem en FreeSewing",
       "margen_mm": 10
     },
     {
@@ -175,21 +170,16 @@
       "id": "b5",
       "de": "v5",
       "a": "v6",
-      "etiqueta": "otro",
+      "etiqueta": "hombro",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (shoulder → shoulderDartOutside en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "shoulder → shoulderDartOutside en FreeSewing",
       "margen_mm": 10
     },
     {
       "id": "b6",
       "de": "v6",
       "a": "v7",
-      "etiqueta": "otro",
+      "etiqueta": "linea_diseno",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -202,19 +192,14 @@
           367.91
         ]
       },
-      "descripcion": "sin nombre deducible (shoulderDartOutside → shoulderDartPart3to en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "shoulderDartOutside → shoulderDartPart3to en FreeSewing",
       "margen_mm": 10
     },
     {
       "id": "b7",
       "de": "v7",
       "a": "v8",
-      "etiqueta": "otro",
+      "etiqueta": "linea_diseno",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -227,19 +212,14 @@
           281.87
         ]
       },
-      "descripcion": "sin nombre deducible (shoulderDartPart3to → shoulderDartPart2to en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "shoulderDartPart3to → shoulderDartPart2to en FreeSewing",
       "margen_mm": 10
     },
     {
       "id": "b8",
       "de": "v8",
       "a": "v9",
-      "etiqueta": "otro",
+      "etiqueta": "linea_diseno",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -252,12 +232,7 @@
           172.3
         ]
       },
-      "descripcion": "sin nombre deducible (shoulderDartPart2to → shoulderDartPart1to en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "shoulderDartPart2to → shoulderDartPart1to en FreeSewing",
       "margen_mm": 10,
       "piquetes": [
         {
@@ -270,7 +245,7 @@
       "id": "b9",
       "de": "v9",
       "a": "v10",
-      "etiqueta": "otro",
+      "etiqueta": "linea_diseno",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -283,19 +258,14 @@
           113.28
         ]
       },
-      "descripcion": "sin nombre deducible (shoulderDartPart1to → waistUpDartRight en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "shoulderDartPart1to → waistUpDartRight en FreeSewing",
       "margen_mm": 10
     },
     {
       "id": "b10",
       "de": "v10",
       "a": "v1",
-      "etiqueta": "cintura",
+      "etiqueta": "linea_diseno",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",

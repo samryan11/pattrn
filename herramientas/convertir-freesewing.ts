@@ -18,7 +18,7 @@ const AVISO = readFileSync(join(SALIDA, "LICENCIA-FreeSewing-MIT.txt"), "utf-8")
 const TALLE_BASE = "cisFemaleAdult36";
 /** Los diseños que forman la semilla: prendas de vestir con piezas que sirven para cortar y combinar. */
 const DISENOS = [
-  "teagan", "aaron", "brian", "sven", "diana", "breanna", "noble", "simon", "hugo", "huey", "bent",
+  "teagan", "aaron", "brian", "sven", "diana", "breanna", "bella", "noble", "simon", "hugo", "huey", "bent",
   "wahid", "jaeger", "carlton", "sophie", "sandy", "penelope", "charlie", "paco", "titan", "waralee",
 ];
 const MARGEN = 10; // mm: el margen con el que se genera, para medir el de cada borde

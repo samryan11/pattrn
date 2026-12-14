@@ -3,14 +3,14 @@
   "tipo": "fragmento",
   "id": "frg-fsnoblefrontinside",
   "version": 1,
-  "huella": "sha256:59b024caa719275ba846f2e9934ac2b75998463aecb153040e67ea08903ee19c",
+  "huella": "sha256:645db3b882b4d899afbc61ce8fb02d25c3a0b640ac65899544808337afabf6d2",
   "nombre": "Noble · frontInside (FreeSewing)",
   "unidades": "mm",
   "licencia": "CC-BY-SA-4.0",
   "autoria": {
     "autor": "woutervdub (https://github.com/woutervdub) y colaboradores de FreeSewing",
-    "fecha_creacion": "2026-11-16",
-    "fecha_version": "2026-11-16"
+    "fecha_creacion": "2026-12-14",
+    "fecha_version": "2026-12-14"
   },
   "origen": {
     "metodo": "convertido",
@@ -96,7 +96,7 @@
       "id": "b1",
       "de": "v1",
       "a": "v2",
-      "etiqueta": "otro",
+      "etiqueta": "linea_diseno",
       "tipo": "costura",
       "curva": {
         "tipo": "bezier",
@@ -109,12 +109,7 @@
           117.07
         ]
       },
-      "descripcion": "sin nombre deducible (waistDartLeft → shoulderDartTip en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "waistDartLeft → shoulderDartTip en FreeSewing",
       "margen_mm": 10,
       "piquetes": [
         {
@@ -127,14 +122,9 @@
       "id": "b2",
       "de": "v2",
       "a": "v3",
-      "etiqueta": "otro",
+      "etiqueta": "linea_diseno",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (shoulderDartTip → shoulderDartInside en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "shoulderDartTip → shoulderDartInside en FreeSewing",
       "margen_mm": 10
     },
     {
@@ -177,14 +167,9 @@
       "id": "b6",
       "de": "v6",
       "a": "v1",
-      "etiqueta": "otro",
+      "etiqueta": "cintura",
       "tipo": "costura",
-      "descripcion": "sin nombre deducible (cfHem → waistDartLeft en FreeSewing)",
-      "certeza": {
-        "estado": "incierta",
-        "motivo": "etiqueta_deducida",
-        "nota": "El conversor no pudo deducir qué es este borde."
-      },
+      "descripcion": "cfHem → waistDartLeft en FreeSewing",
       "margen_mm": 0
     }
   ],

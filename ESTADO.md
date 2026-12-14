@@ -10,9 +10,10 @@ El plan armaba el torso con bases rectas, sin pinzas, y siempre en un talle de l
 - **Pinzas:** el conversor reconoce las piernas de pinza («pierna de pinza», sin margen) y deduce mejor costados, cinturas y sisas. El plan cose cada pinza con su par y acorta la que cruzaría el borde de un escote sin breteles.
 - **Costuras de varios bordes:** un lado de costura puede tener varios bordes (`mas` en el lienzo, varios `bordes` en el molde) y se mide la suma. Así se cose el costado partido por la pinza de busto y la cintura con pinzas.
 - **A medida** (`app/a-medida.ts`): si el proyecto es «para mí» y Mi espacio tiene al menos pecho y cintura, el plan dibuja cada pieza con FreeSewing usando esas medidas. Lo que la persona no cargó sale de la persona de referencia más parecida, y se dice cuál. En el vestido a medida, la falda se dibuja con la misma cintura que el torso.
-- **Pruebas:** `app/pruebas/plan.test.ts` mide la cintura del vestido por talle y a medida, revisa que pinzas y costados coincidan y arma las 72 combinaciones de preguntas por talle y a medida. 94 pruebas.
+- **Descarga para plotter:** además del PDF en hojas A4 (con cuadrado de control) y el DXF por capas, el paquete trae la carpeta `plotter/` con todas las piezas en papel de rollo a escala real: un PDF de 91,4 cm de ancho (152,4 cm si alguna pieza no entra, girándola si hace falta) para la copistería, y un PLT (HP-GL, 40 unidades por mm) para plotters que lo leen. Pruebas en `nucleo/pruebas/plotter.test.ts`.
+- **Pruebas:** `app/pruebas/plan.test.ts` mide la cintura del vestido por talle y a medida, revisa que pinzas y costados coincidan y arma las 72 combinaciones de preguntas por talle y a medida. 98 pruebas en total.
 
-**Falta:** la sisa con la manga sigue sin coserse en el lienzo (junta dos piezas de un lado); el escote sin breteles no achica contorno ni lleva ballenas; los fragmentos de Patternpedia que no se regeneraron conservan las etiquetas viejas; probar la pantalla en Chrome y en la aplicación instalada.
+**Falta:** la sisa con la manga sigue sin coserse en el lienzo (junta dos piezas de un lado); el escote sin breteles no achica contorno ni lleva ballenas; los fragmentos de Patternpedia que no se regeneraron conservan las etiquetas viejas; probar la pantalla en Chrome y en la aplicación instalada; imprimir el PDF de rollo y abrir el DXF en un programa de moldería para confirmar la escala.
 
 ## Novedades del 2026-11-16, noche (versión 0.4.0): el plan automático
 
